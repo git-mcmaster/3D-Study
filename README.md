@@ -1,22 +1,22 @@
 # Primus X · 3D ship study
 
-An interactive 3D reconstruction of Primus X from Yana Vaseva’s [Void ship](https://yanavaseva.artstation.com/projects/qmZL2) broadside, with a Minecraft build study and schematic export.
+An interactive reconstruction of Yana Vaseva’s *Void ship* broadside, with a Minecraft build study and schematic export. The Ship view uses the revision-27 exterior. Blocks, Layers, the schematic, and the materials list use the earlier Minecraft geometry.
 
 ## Run locally
 
-From the repository root, serve the `dist` directory with any static web server. For example, with Python 3:
+Build with Python 3.9 or later, then serve the static files.
 
 ```sh
+python3 tools/build.py
 python3 -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000/> in a browser. No packages, build step, backend, or API keys are required.
+Open <http://localhost:8000/> in a browser. To make one file that opens offline, run `python3 tools/build.py --standalone Primus-X.html`.
 
-## Edit the viewer
+## Source and artwork
 
-- `dist/index.html` contains the viewer, model geometry, styles, sources, and embedded model and build data.
-- The images alongside it are used by the visual comparisons.
-- **Ship** shows the current 3D reconstruction, including section isolation, hover labels, the surface audit, and the exploded view.
-- **Blocks** and **Layers** use the earlier geometry prepared for the Minecraft plan. Schematic and materials exports are available from the build panel.
+Edit the reconstruction in `src/geometry/`. The stern engine bank is in `drives.js`. The camera, section controls, alternate hull studies and Minecraft tools are in `src/`. Rebuild after editing.
 
-This is Revision 27 of the viewer. Artwork attribution and reference links appear in the viewer’s study sections.
+`assets/art/` holds the original sheet, repaired broadside and two small static view sheets. Detail comparisons crop those shared references. Losslessly packed model inputs live in `assets/model/`. The viewer requests the saved survival block volume when it is needed. Generated builds are excluded from Git.
+
+[Original artwork by Yana Vaseva](https://yanavaseva.artstation.com/projects/qmZL2)
